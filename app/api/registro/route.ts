@@ -96,6 +96,43 @@ export async function POST(req: NextRequest) {
                 );
 
                 const record = result.rows[0];
+
+                // Synchronize with Planned Purchases (Mirroring)
+                // Map 'area' (from audio/input) to 'categoria' (from PlannedPurchase types)
+                const areaMap: Record<string, string> = {
+                    'lazer': 'lazer',
+                    'saude': 'saude',
+                    'casa': 'casa',
+                    'contas': 'casa',
+                    'alimentacao': 'outros',
+                    'transporte': 'outros',
+                    'educacao': 'outros',
+                    'outros': 'outros'
+                };
+                // Fallback to 'outros' if mapped key doesn't match
+                let categoria = 'outros';
+                if (areaMap[area]) categoria = areaMap[area];
+
+                // If the expense comes from 'registro', we assume it's already realized (Comprado).
+                await client.query(
+                    `INSERT INTO compras_planejadas 
+                     (nome, categoria, tipo_gasto, valor_estimado, valor_real, prioridade, recorrencia, forma_pagamento, numero_parcelas, data_planejada_compra, pode_adiar, estado, data_criacao)
+                     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NOW(), $10, $11, NOW())`,
+                    [
+                        titulo,
+                        categoria,
+                        'necessidade', // Default type
+                        valor,
+                        valor,
+                        3, // Default priority
+                        'unico',
+                        'avista',
+                        1,
+                        false, // pode_adiar
+                        'comprado'
+                    ]
+                );
+
                 return NextResponse.json({ success: true, data: record });
 
             } finally {

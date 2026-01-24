@@ -36,10 +36,9 @@ export default function Home() {
       };
 
       mediaRecorderRef.current.onstop = async () => {
-        const audioBlob = new Blob(chunksRef.current, { type: "audio/mp3" }); // or webm
+        const audioBlob = new Blob(chunksRef.current, { type: "audio/mp3" }); 
         await sendAudio(audioBlob);
 
-        // Stop all tracks to release mic
         stream.getTracks().forEach(track => track.stop());
       };
 
@@ -63,7 +62,7 @@ export default function Home() {
   const sendAudio = async (audioBlob: Blob) => {
     setIsLoading(true);
     const form = new FormData();
-    form.append("file", audioBlob, "recording.mp3"); // Gemini handles various formats, mp3/webm usually fine
+    form.append("file", audioBlob, "recording.mp3"); 
 
     try {
       const response = await fetch("/api/registro", {
@@ -138,9 +137,17 @@ export default function Home() {
             </h1>
             <p className="text-zinc-400 text-sm mt-1">Adicione gastos ou use sua voz</p>
           </div>
-          <a href="/dashboard" className="text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors">
-            Ver Dashboard &rarr;
-          </a>
+          <div className="flex gap-4">
+            <a href="/entradas" className="text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors">
+              Entradas
+            </a>
+            <a href="/planejamento" className="text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors">
+              Planejamento
+            </a>
+            <a href="/dashboard" className="text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors">
+              Dashboard
+            </a>
+          </div>
         </header>
 
         <div className="p-6 space-y-6">
@@ -272,7 +279,7 @@ export default function Home() {
             </p>
           )}
         </div>
-      </div>
-    </div>
+      </div >
+    </div >
   );
 }

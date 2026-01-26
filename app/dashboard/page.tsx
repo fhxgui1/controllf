@@ -194,7 +194,7 @@ export default function Dashboard() {
                                     <Tooltip
                                         contentStyle={{ backgroundColor: '#18181b', borderColor: '#27272a', borderRadius: '8px' }}
                                         itemStyle={{ color: '#e4e4e7' }}
-                                        formatter={(value: number) => [formatCurrency(value), 'Gasto']}
+                                        formatter={(value: number | undefined) => [formatCurrency(value || 0), 'Gasto']}
                                     />
                                     <Bar dataKey="total" fill="#10b981" radius={[4, 4, 0, 0]} maxBarSize={50} />
                                 </BarChart>
@@ -228,7 +228,7 @@ export default function Dashboard() {
                                     <Tooltip
                                         contentStyle={{ backgroundColor: '#18181b', borderColor: '#27272a', borderRadius: '8px' }}
                                         itemStyle={{ color: '#e4e4e7' }}
-                                        formatter={(value: number) => [formatCurrency(value), '']}
+                                        formatter={(value: number | undefined) => [formatCurrency(value || 0), '']}
                                     />
                                 </PieChart>
                             </ResponsiveContainer>

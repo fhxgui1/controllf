@@ -1,6 +1,6 @@
 
 import pool from "@/lib/db";
-import { PlannedPurchase } from "./domain/types";
+import { PlannedPurchase } from "@/lib/domain/types";
 
 export async function createPlannedPurchasesTable() {
     const client = await pool.connect();

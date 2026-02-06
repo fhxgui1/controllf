@@ -36,7 +36,7 @@ export default function Home() {
       };
 
       mediaRecorderRef.current.onstop = async () => {
-        const audioBlob = new Blob(chunksRef.current, { type: "audio/mp3" }); 
+        const audioBlob = new Blob(chunksRef.current, { type: "audio/mp3" });
         await sendAudio(audioBlob);
 
         stream.getTracks().forEach(track => track.stop());
@@ -62,7 +62,7 @@ export default function Home() {
   const sendAudio = async (audioBlob: Blob) => {
     setIsLoading(true);
     const form = new FormData();
-    form.append("file", audioBlob, "recording.mp3"); 
+    form.append("file", audioBlob, "recording.mp3");
 
     try {
       const response = await fetch("/api/registro", {
@@ -143,6 +143,9 @@ export default function Home() {
             </a>
             <a href="/planejamento" className="text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors">
               Planejamento
+            </a>
+            <a href="/mensal" className="text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors">
+              Relatório Mensal
             </a>
             <a href="/dashboard" className="text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors">
               Dashboard

@@ -138,4 +138,8 @@ export class PlannedPurchaseService {
     async cancelPurchase(id: number) {
         return this.repo.update(id, { estado: EstadoCompra.CANCELADO });
     }
+
+    async delete(id: number) {
+        return this.repo.delete(id);
+    }
 }

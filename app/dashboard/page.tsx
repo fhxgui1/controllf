@@ -88,25 +88,30 @@ export default function Dashboard() {
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-lg p-1.5 self-start md:self-auto">
-                        <Calendar className="w-4 h-4 text-zinc-500 ml-2" />
-                        <select
-                            value={selectedDate}
-                            onChange={(e) => setSelectedDate(e.target.value)}
-                            className="bg-transparent text-sm text-zinc-200 outline-none cursor-pointer py-1 pr-2"
-                        >
-                            {data?.availableMonths && data.availableMonths.length > 0 ? (
-                                data.availableMonths.map(month => (
-                                    <option key={month} value={month} className="bg-zinc-900">
-                                        {format(parseISO(`${month}-01`), 'MMMM yyyy', { locale: ptBR })}
+                    <div className="flex items-center gap-2">
+                        <Link href="/mensal" className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-sm font-medium text-emerald-400 rounded-lg transition-colors border border-zinc-700">
+                            Relatório Mensal de Áreas
+                        </Link>
+                        <div className="flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-lg p-1.5 self-start md:self-auto">
+                            <Calendar className="w-4 h-4 text-zinc-500 ml-2" />
+                            <select
+                                value={selectedDate}
+                                onChange={(e) => setSelectedDate(e.target.value)}
+                                className="bg-transparent text-sm text-zinc-200 outline-none cursor-pointer py-1 pr-2"
+                            >
+                                {data?.availableMonths && data.availableMonths.length > 0 ? (
+                                    data.availableMonths.map(month => (
+                                        <option key={month} value={month} className="bg-zinc-900">
+                                            {format(parseISO(`${month}-01`), 'MMMM yyyy', { locale: ptBR })}
+                                        </option>
+                                    ))
+                                ) : (
+                                    <option value={format(new Date(), 'yyyy-MM')} className="bg-zinc-900">
+                                        {format(new Date(), 'MMMM yyyy', { locale: ptBR })}
                                     </option>
-                                ))
-                            ) : (
-                                <option value={format(new Date(), 'yyyy-MM')} className="bg-zinc-900">
-                                    {format(new Date(), 'MMMM yyyy', { locale: ptBR })}
-                                </option>
-                            )}
-                        </select>
+                                )}
+                            </select>
+                        </div>
                     </div>
                 </header>
 

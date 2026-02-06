@@ -121,10 +121,9 @@ export class FinanceEngine {
         const cancelled = items.filter(i => i.estado === EstadoCompra.CANCELADO);
         const planned = items.filter(i => i.estado === EstadoCompra.PLANEJADO || i.estado === EstadoCompra.APROVADO);
 
-        let score = 80; // Base score
+        let score = 80; 
         const breakdown: string[] = ["Base Score: 80"];
 
-        // 1. Accuracy of Value (Drift)
         if (purchased.length > 0) {
             let driftSum = 0;
             purchased.forEach(p => {

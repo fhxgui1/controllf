@@ -89,7 +89,6 @@ export function calculateFinancialAreas(items: PlannedPurchase[]): AreaSummary[]
     items.forEach(item => {
         const area = categorizeItem(item);
         const val = Number(item.valor_estimado) || 0;
-
         map[area].total += val;
         map[area].items.push(item);
 
@@ -103,3 +102,33 @@ export function calculateFinancialAreas(items: PlannedPurchase[]): AreaSummary[]
 
     return Object.values(map);
 }
+/*
+
+
+crie uma imagem que simbolize essa frase e coloque essa mesma frase na imagem:
+Seja alguém que você admira. Faça coisas que provem, para você , o seu valor.
+essa frase deve estar escrita como se fosse uma legenda de filme
+
+
+crie uma imagem nessa estetica :(
+deve passar a sensação de :
+“Eu faço mesmo quando não tô motivado.”,
+Rotina que ninguém vê
+Nada “instagramável demais”
+Disciplina é seca, não é chamativa.
+Disciplina não é intensidade. É presença repetida.
+
+Ambiente :
+Pouca luz (amanhecer ou noite)
+Escritorio de luxo vazio, 
+relógio marcando 5–6h, 
+notebook aberto e segundo monitor,
+café ao lado, tela com código ou dashboard financeiro
+
+Enquadramento ideal:
+Plano médio  (não close no rosto)
+Postura firme, concentrada
+
+)
+
+*/

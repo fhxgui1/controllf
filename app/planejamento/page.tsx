@@ -65,14 +65,11 @@ export default function PlanejamentoPage() {
     const [purchases, setPurchases] = useState<PlannedPurchase[]>([]);
     const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
     const [entradas, setEntradas] = useState<any[]>([]);
-    const [activeView, setActiveView] = useState<'planning' | 'monthly'>('planning');
-
+    const [activeView, setActiveView] = useState<'planning' | 'monthly'>('monthly');
     const [isLoading, setIsLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingItem, setEditingItem] = useState<PlannedPurchase | null>(null);
     const [confirmationData, setConfirmationData] = useState<{ id: number, nome: string } | null>(null);
-
-    // Filters
     const [selectedSource, setSelectedSource] = useState('planejado');
     const [isDetailedMode, setIsDetailedMode] = useState(false);
     const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
@@ -244,8 +241,8 @@ export default function PlanejamentoPage() {
             if (isSidebarOpen) {
             } else {
 
-                if (activeView === 'monthly') {
-                    setActiveView('planning');
+                if (activeView === 'planning') {
+                    setActiveView('monthly');
                 } else {
                     setIsSidebarOpen(true);
                 }
@@ -255,8 +252,8 @@ export default function PlanejamentoPage() {
             if (isSidebarOpen) {
                 setIsSidebarOpen(false);
             } else {
-                if (activeView === 'planning') {
-                    setActiveView('monthly');
+                if (activeView === 'monthly') {
+                    setActiveView('planning');
                 }
             }
         }
@@ -443,10 +440,36 @@ export default function PlanejamentoPage() {
                 <div className="relative overflow-hidden w-full">
                     <div
                         className="flex transition-transform duration-500 ease-in-out w-[200%]"
-                        style={{ transform: activeView === 'monthly' ? 'translateX(-50%)' : 'translateX(0)' }}
+                        style={{ transform: activeView === 'planning' ? 'translateX(-50%)' : 'translateX(0)' }}
                     >
-                        {/* Planning View (Left) */}
+                        {/* Monthly View (Left) */}
                         <div className="w-[50%] shrink-0 pr-0 md:pr-4 transition-opacity duration-300"
+                            style={{ opacity: activeView === 'monthly' ? 1 : 0.3 }}
+                        >
+                            <div className="space-y-8">
+                                <HeaderSummary
+                                    income={monthIncome}
+                                    expenses={totalOutput}
+                                    futureIncome={futureIncome}
+                                    futureExpenses={totalFutureOutput}
+                                />
+                                <section>
+                                    <h2 className="text-lg font-bold text-zinc-100 mb-4">Áreas da Vida (Mês Atual)</h2>
+                                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-6">
+                                        {monthlyAreas.map((area) => (
+                                            <AreaBulletGraph
+                                                key={area.area}
+                                                data={area}
+                                                totalIncome={monthIncome}
+                                            />
+                                        ))}
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+
+                        {/* Planning View (Right) */}
+                        <div className="w-[50%] shrink-0 pl-0 md:pl-4 transition-opacity duration-300"
                             style={{ opacity: activeView === 'planning' ? 1 : 0.3 }}
                         >
                             {metrics && (
@@ -786,30 +809,7 @@ export default function PlanejamentoPage() {
                                 </div>)}
                         </div>
 
-                        <div className="w-[50%] shrink-0 pl-0 md:pl-4 transition-opacity duration-300"
-                            style={{ opacity: activeView === 'monthly' ? 1 : 0.3 }}
-                        >
-                            <div className="space-y-8">
-                                <HeaderSummary
-                                    income={monthIncome}
-                                    expenses={totalOutput}
-                                    futureIncome={futureIncome}
-                                    futureExpenses={totalFutureOutput}
-                                />
-                                <section>
-                                    <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Áreas da Vida (Mês Atual)</h2>
-                                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-6">
-                                        {monthlyAreas.map((area) => (
-                                            <AreaBulletGraph
-                                                key={area.area}
-                                                data={area}
-                                                totalIncome={monthIncome}
-                                            />
-                                        ))}
-                                    </div>
-                                </section>
-                            </div>
-                        </div>
+
                     </div>
                 </div>
 

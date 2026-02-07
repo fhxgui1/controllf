@@ -13,7 +13,6 @@ interface AreaBulletGraphProps {
 export function AreaBulletGraph({ data, totalIncome }: AreaBulletGraphProps) {
     const spent = data.total;
     const limit = totalIncome > 0 ? (totalIncome * data.targetPercent) / 100 : 0;
-
     const maxScale = Math.max(limit * 1.25, spent * 1.25, 100);
 
     const spentPct = (spent / maxScale) * 100;
@@ -21,15 +20,8 @@ export function AreaBulletGraph({ data, totalIncome }: AreaBulletGraphProps) {
     const plannedPct = (data.planned / maxScale) * 100;
     const executedPct = (data.executed / maxScale) * 100;
 
-    // Route encoding
+    
     const route = `/mensal/${encodeURIComponent(data.area)}`;
-
-    // Color logic
-    // If spent > limit, maybe warn? But user defined colors.
-    // I'll stick to the area color but maybe saturate if over limit.
-    // Actually, Bullet graphs usually use one color for the bar. I'll use the area color.
-    // Extract bg color class from the definition string (it has text colors too)
-    // The string in financeProcessing is "bg-red-500". Perfect.
 
     return (
         <Link href={route} className="block group">

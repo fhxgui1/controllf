@@ -12,26 +12,22 @@ interface PageProps {
 export default async function AreaDetailPage({ params }: PageProps) {
     const { area: encodedArea } = await params;
     const areaName = decodeURIComponent(encodedArea) as FinancialArea;
-
-    // Validate Area
     if (!AREA_ICONS[areaName]) {
         redirect('/mensal');
     }
 
     const financeRepo = new FinanceRepository();
     const plannedRepo = new PlannedPurchaseRepository();
-
+    
     const now = new Date();
     const currentYear = now.getFullYear();
     const currentMonth = now.getMonth();
 
-    // Fetch Data (Reusing logic for consistency, could refactor to service)
     const [entradas, dashboardMetrics] = await Promise.all([
         financeRepo.getEntradas(),
         plannedRepo.getDashboardMetrics('planejado', currentYear)
     ]);
 
-    // Used Expenses (Current Month)
     const currentMonthExpenses = dashboardMetrics.allItems.filter((item: any) => {
         const date = new Date(item.data_planejada_compra);
         return date.getMonth() === currentMonth && date.getFullYear() === currentYear;
@@ -50,7 +46,7 @@ export default async function AreaDetailPage({ params }: PageProps) {
 
                 {/* Header */}
                 <div className="flex items-center gap-4">
-                    <Link href="/mensal" className="p-2 bg-white dark:bg-zinc-900 rounded-full hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors shadow-sm border border-gray-200 dark:border-zinc-800">
+                    <Link href="/planejamento" className="p-2 bg-white dark:bg-zinc-900 rounded-full hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors shadow-sm border border-gray-200 dark:border-zinc-800">
                         <ArrowLeft className="w-5 h-5 text-gray-600 dark:text-gray-300" />
                     </Link>
                     <div>
